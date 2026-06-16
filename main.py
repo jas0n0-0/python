@@ -24,19 +24,26 @@ def display_tasks(task_list):
 
 def main():
     while True:
-        print("\nTask Management System")
+        print("Task Management System")
         print("1. Add Task")
         print("2. Mark Task as Complete")
         print("3. View Pending Tasks")
         print("4. View Progress")
         print("5. Exit")
-        choice = input("Enter your choice (1-5): ").strip()
+        try:
+            choice = input("Enter your choice (1-5): ").strip()
+        except EOFError:
+            print("Exiting the program...")
+            break
 
         if choice == "1":
             try:
                 title, description, due_date = prompt_task_details()
-                task = add_task(title, description, due_date)
-                print(f"Task '{task['title']}' added successfully.")
+                add_task(title, description, due_date)
+                print("Task added successfully!")
+            except EOFError:
+                print("Exiting the program...")
+                break
             except Exception as error:
                 print(f"Error adding task: {error}")
 
@@ -46,22 +53,26 @@ def main():
                 continue
 
             display_tasks(tasks)
-            index_input = input("Enter the number of the task to mark as complete: ").strip()
+            try:
+                index_input = input("Enter the number of the task to mark as complete: ").strip()
+            except EOFError:
+                print("Exiting the program...")
+                break
             try:
                 index = int(index_input) - 1
-                task = mark_task_as_complete(index)
-                print(f"Task '{task['title']}' has been marked as complete.")
+                mark_task_as_complete(index)
+                print("Task marked as complete!")
             except Exception as error:
                 print(f"Error marking task as complete: {error}")
 
         elif choice == "3":
             pending = view_pending_tasks()
-            print("\nPending Tasks:")
+            print("Pending Tasks:")
             display_tasks(pending)
 
         elif choice == "4":
             progress = calculate_progress()
-            print(f"\nProgress: {progress}% of tasks completed.")
+            print(f"Progress: {progress}% of tasks completed.")
 
         elif choice == "5":
             print("Exiting the program...")
